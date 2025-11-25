@@ -1,0 +1,154 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+  <!-- BASIC SEO -->
+<meta name="description" content="Pizza Paradise — Hot & fresh pizzas delivered fast in Pune. Order online, explore menu, read reviews, and enjoy delicious offers.">
+<meta name="keywords" content="Pizza, Pizza Paradise, Pizza Pune, Order Pizza Online, Fast Delivery Pizza, Best Pizza in Pune, Fresh Pizza">
+<meta name="author" content="Pizza Paradise">
+<meta name="robots" content="index, follow">
+
+<!-- SOCIAL SHARE -->
+<meta property="og:title" content="Pizza Paradise — Best Pizza in Pune">
+<meta property="og:description" content="Order hot & fresh pizza delivered in minutes. Amazing offers, secure payment, and fast delivery.">
+<meta property="og:image" content="images/pizza-banner.jpg">
+<meta property="og:type" content="website">
+
+<!-- TWITTER CARD -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pizza Paradise — Hot & Fresh Pizza">
+<meta name="twitter:description" content="Freshly baked pizzas delivered instantly. Order now!">
+<meta name="twitter:image" content="images/pizza-banner.jpg">
+
+<!-- SCHEMA (GREAT FOR GOOGLE RANKING) -->
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"Restaurant",
+ "name":"Pizza Paradise",
+ "image":"images/logo.png",
+ "address":{
+   "@type":"PostalAddress",
+   "addressLocality":"Pune",
+   "addressRegion":"Maharashtra",
+   "addressCountry":"India"
+ },
+ "telephone":"+91 9881997669",
+ "servesCuisine":"Pizza",
+ "url":"https://yourwebsite.com"
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Submit Query — Pizza Paradise</title> 
+ 
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
+rel="stylesheet"> 
+ 
+<style> 
+    body { 
+        background: linear-gradient(180deg, #fff7ef, #ffe8d5); 
+        font-family: Inter, Arial, sans-serif; 
+    } 
+ 
+    .card { 
+        border-radius: 14px; 
+        box-shadow: 0 10px 28px rgba(0,0,0,0.08); 
+        padding: 20px; 
+    } 
+ 
+    .success-msg { 
+        font-weight: 700; 
+        margin-top: 12px; 
+        color: green; 
+        display: none; 
+    } 
+</style> 
+</head> 
+ 
+<body> 
+ 
+<nav class="navbar navbar-light bg-white shadow-sm mb-4"> 
+    <div class="container"> 
+        <a class="navbar-brand" style="color:#ff6b00; font-weight:800;">Pizza Paradise</a> 
+        <a href="index.html" class="btn btn-outline-dark btn-sm">Home</a> 
+    </div> 
+</nav> 
+ 
+<div class="container"> 
+    <div class="card mt-3"> 
+        <h3 class="mb-3">Any Questions or Request Feel Free to ask..</h3> 
+ 
+        <div class="mb-3"> 
+            <label class="form-label">Your Name:</label> 
+            <input type="text" id="name" class="form-control" placeholder="Enter your name"> 
+        </div> 
+ 
+        <div class="mb-3"> 
+            <label class="form-label">Email ID:</label> 
+            <input type="email" id="email" class="form-control" placeholder="Enter your email"> 
+        </div> 
+ 
+        <div class="mb-3"> 
+            <label class="form-label">Contact No (optional):</label> 
+            <input type="text" id="contact" class="form-control" placeholder="Enter contact 
+number"> 
+        </div> 
+ 
+        <div class="mb-3"> 
+            <label class="form-label">Your Query:</label> 
+            <textarea id="queryMsg" class="form-control" rows="4" placeholder="Write your query 
+here..."></textarea> 
+        </div> 
+ 
+        <button class="btn btn-success w-100" id="submitBtn">Submit Query</button> 
+ 
+        <div class="success-msg" id="successMsg"> 
+            Thanks for sharing your query with us!! Our team will reply within 48hrs. 
+        </div> 
+    </div> 
+</div> 
+ 
+<!-- Global Popup System --> 
+<script src="notification.js"></script> 
+ 
+<script> 
+document.getElementById("submitBtn").addEventListener("click", function(){ 
+ 
+    let name = document.getElementById("name").value.trim(); 
+    let email = document.getElementById("email").value.trim(); 
+    let contact = document.getElementById("contact").value.trim(); 
+    let queryText = document.getElementById("queryMsg").value.trim(); 
+ 
+    if(!name || !email || !queryText){ 
+        alert("Please fill required fields: Name, Email & Query."); 
+        return; 
+    } 
+ 
+    const newQuery = { 
+        id: "Q" + Date.now(), 
+        name: name, 
+        email: email, 
+        contact: contact || "N/A", 
+        query: queryText, 
+        reply: "", 
+        isReplied: false, 
+        timestamp: Date.now() 
+    }; 
+ 
+    let queries = JSON.parse(localStorage.getItem("pp_queries") || "[]"); 
+    queries.push(newQuery); 
+    localStorage.setItem("pp_queries", JSON.stringify(queries)); 
+ 
+    // Success message 
+    document.getElementById("successMsg").style.display = "block"; 
+ 
+    // Clear fields 
+    document.getElementById("name").value = ""; 
+    document.getElementById("email").value = ""; 
+    document.getElementById("contact").value = ""; 
+    document.getElementById("queryMsg").value = ""; 
+}); 
+</script> 
+ 
+</body> 
+</html> 

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Place Order — Pizza Paradise</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Pizza Paradise — Order fresh pizza online. Fast delivery, secure payment, and the best pizzas in Pune.">
+  <meta name="keywords" content="Pizza Paradise, Pizza Pune, Online Pizza Order, Pizza Delivery">
+  <meta name="author" content="Pizza Paradise">
+  <meta name="robots" content="index, follow">
+
+  <!-- OG -->
+  <meta property="og:title" content="Pizza Paradise — Best Pizza in Pune">
+  <meta property="og:description" content="Order hot & fresh pizza delivered in minutes. Pay Online or COD.">
+  <meta property="og:image" content="https://yourwebsite.com/images/pizza.jpg">
+
+  <!-- Schema -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Restaurant",
+    "name":"Pizza Paradise",
+    "address":{
+      "@type":"PostalAddress",
+      "addressLocality":"Pune",
+      "addressRegion":"Maharashtra",
+      "addressCountry":"India"
+    },
+    "telephone":"+91 9881997669",
+    "servesCuisine":"Pizza"
+  }
+  </script>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Razorpay -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <style>
+    body { background:#fffaf0; font-family:Inter, sans-serif; }
+    .card { border-radius:14px; box-shadow:0 12px 35px rgba(0,0,0,0.1); position:relative; }
+    .btn-order { background:#ff6b00; color:#fff; font-weight:700; }
+    .upibox { border:1px dashed #ffb86b; padding:12px; border-radius:10px; background:#fff0e0; }
+    .success-msg { background:#d1e7dd; padding:10px; border-radius:8px; display:none; }
+    .error { background:#f8d7da; padding:10px; border-radius:8px; display:none; }
+    .price-badge {
+      position:absolute; top:-18px; right:20px;
+      background:linear-gradient(135deg,#ffd89b,#ff6b00);
+      padding:12px 20px; border-radius:30px;
+      color:#fff; font-size:22px; font-weight:800;
+      box-shadow:0 5px 20px rgba(255,107,0,0.25);
+    }
+    .price-badge small { font-size:12px; font-weight:500; display:block; }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-light bg-white shadow-sm mb-4">
+  <div class="container">
+    <a class="navbar-brand fw-bold" style="color:#ff6b00;" href="index.html">🍕 Pizza Paradise</a>
+    <a href="pizza.html" class="btn btn-sm btn-order">Home</a>
+  </div>
+</nav>
+
+<main class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="card p-4 mb-5">
+
+        <!-- PRICE BADGE -->
+        <div id="priceBadge" class="price-badge">
+          ₹<span id="priceValue">499</span>
+          <small>Approx. Price</small>
+        </div>
+
+        <h4 class="mb-3">Place Your Order</h4>
+
+        <div id="successMsg" class="success-msg">Order placed successfully!</div>
+        <div id="errorMsg" class="error"></div>
+
+        <form id="orderForm">
+
+          <!-- PRODUCT -->
+          <div class="mb-3">
+            <label class="form-label">Select Product</label>
+            <select id="productSelect" class="form-select">
+              <option value="" data-price="0">-- Select Pizza --</option>
+              <option value="Product 1" data-price="499">Product 1 — ₹499</option>
+              <option value="Product 2" data-price="309">Product 2 — ₹309</option>
+              <option value="Product 3" data-price="599">Product 3 — ₹599</option>
+
+              <option value="Margherita Classic" data-price="199">Margherita Classic — ₹199</option>
+              <option value="Cheese Burst Deluxe" data-price="349">Cheese Burst Deluxe — ₹349</option>
+              <option value="Farmhouse Special" data-price="379">Farmhouse Special — ₹379</option>
+              <option value="Paneer Tikka Treat" data-price="329">Paneer Tikka Treat — ₹329</option>
+              <option value="Chicken Supreme" data-price="449">Chicken Supreme — ₹449</option>
+              <option value="Veggie Overload" data-price="289">Veggie Overload — ₹289</option>
+              <option value="Double Cheese Margherita" data-price="269">Double Cheese Margherita — ₹269</option>
+              <option value="BBQ Chicken Pizza" data-price="459">BBQ Chicken Pizza — ₹459</option>
+              <option value="Tandoori Paneer Pizza" data-price="339">Tandoori Paneer Pizza — ₹339</option>
+              <option value="Pepperoni Feast" data-price="499">Pepperoni Feast — ₹499</option>
+              <option value="Mexican Green Wave" data-price="299">Mexican Green Wave — ₹299</option>
+              <option value="Mushroom Overload" data-price="279">Mushroom Overload — ₹279</option>
+              <option value="Spicy Peri Peri Pizza" data-price="319">Spicy Peri Peri Pizza — ₹319</option>
+              <option value="Chicken Sausage Pizza" data-price="389">Chicken Sausage Pizza — ₹389</option>
+              <option value="Supreme Veg Extravaganza" data-price="359">Supreme Veg Extravaganza — ₹359</option>
+              <option value="Four Cheese Pizza" data-price="399">Four Cheese Pizza — ₹399</option>
+              <option value="Golden Corn Delight" data-price="219">Golden Corn Delight — ₹219</option>
+              <option value="Tomato Basil Italian" data-price="249">Tomato Basil Italian — ₹249</option>
+              <option value="Exotic Veggie Paradise" data-price="379">Exotic Veggie Paradise — ₹379</option>
+              <option value="Chicken Meat Lovers" data-price="529">Chicken Meat Lovers — ₹529</option>
+            </select>
+          </div>
+
+          <!-- PAYMENT -->
+          <div class="mb-3">
+            <label class="form-label">Payment Method</label><br>
+            <input type="radio" name="payment" value="upi" checked> UPI / Online
+            &nbsp;&nbsp;
+            <input type="radio" name="payment" value="cod"> Cash on Delivery
+          </div>
+
+          <!-- UPI Box -->
+          <div id="upiBox" class="upibox mb-3">
+            <strong>UPI ID: pizzaparadise@upi</strong><br>
+            Pay manually, then fill details and click **Place Order**
+          </div>
+
+          <!-- Razorpay Button -->
+          <button type="button" id="razorpayBtn" class="btn btn-dark w-100 mb-3">
+            Pay Online (Razorpay)
+          </button>
+
+          <!-- USER DETAILS -->
+          <div class="mb-3">
+            <label>Email or Fullname</label>
+            <input id="email" placeholder="@gmail.com" maxlength="25" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label>Contact</label>
+            <input id="contact" placeholder="+91 **********  10 digits" class="form-control" minlength="10" maxlength="10" required>
+          </div>
+
+          <div class="mb-3">
+            <label>Pincode</label>
+            <select id="pincode" class="form-select">
+              <option value="">Select</option>
+              <option>411001</option>
+              <option>412115</option>
+              <option>411038</option>
+              <option>411014</option>
+              <option>411028</option>
+              <option>411045</option>
+              
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label>Address</label>
+            <textarea id="address" maxlength="70" placeholder="Please type your proper address" class="form-control" rows="3"></textarea>
+          </div>
+
+          <button class="btn btn-order w-100" type="submit">Place Order (COD / UPI)</button>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+// ---------------- PRICE UPDATE ----------------
+productSelect.addEventListener("change", () => {
+  priceValue.textContent = productSelect.selectedOptions[0].dataset.price;
+});
+
+// ---------------- SAVE ORDER ----------------
+function saveOrder(product, price, paymentMethod, paymentId = "") {
+
+  const order = {
+    id: "ORD" + Date.now(),
+    product,
+    price,
+    payment: paymentMethod,
+    payment_id: paymentId,
+    email: email.value,
+    contact: contact.value,
+    pincode: pincode.value,
+    address: address.value,
+    status: "Pending",
+    createdAt: new Date().toISOString()
+  };
+
+  let arr = JSON.parse(localStorage.getItem("pp_orders") || "[]");
+  arr.unshift(order);
+  localStorage.setItem("pp_orders", JSON.stringify(arr));
+
+  // Also store last order for success page
+  localStorage.setItem("pp_last_order", JSON.stringify(order));
+}
+
+// ------------ RAZORPAY PAYMENT -------------
+document.getElementById("razorpayBtn").addEventListener("click", function () {
+
+  const product = productSelect.value;
+  const price = Number(productSelect.selectedOptions[0].dataset.price);
+
+  if (!product) return alert("Select a product first");
+
+  const emailField = email.value;
+  const contactField = contact.value;
+
+  const options = {
+    "key": "rzp_test_123456789",
+    "amount": price * 100,
+    "currency": "INR",
+    "name": "Pizza Paradise",
+    "description": product,
+
+    "handler": function (response) {
+      saveOrder(product, price, "Razorpay Online", response.razorpay_payment_id);
+      window.location.href = "payment-success.html";
+    },
+
+    "prefill": { "email": emailField, "contact": contactField },
+    "theme": { "color": "#ff6b00" }
+  };
+
+  const rzp = new Razorpay(options);
+  rzp.open();
+
+  // FAILURE redirect
+  rzp.on("payment.failed", function () {
+    window.location.href = "payment-failed.html";
+  });
+});
+
+// ---------------- COD / UPI SUBMIT ----------------
+document.getElementById("orderForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const product = productSelect.value;
+  const price = Number(productSelect.selectedOptions[0].dataset.price);
+  const payment = document.querySelector('input[name="payment"]:checked').value;
+
+  if (!product) return alert("Select a product first");
+
+  saveOrder(product, price, payment === "cod" ? "Cash on Delivery" : "UPI");
+
+  window.location.href = "payment-success.html";
+});
+</script>
+
+</body>
+</html>

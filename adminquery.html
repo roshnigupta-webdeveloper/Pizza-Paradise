@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <!-- BASIC SEO -->
+<meta name="description" content="Pizza Paradise — Hot & fresh pizzas delivered fast in Pune. Order online, explore menu, read reviews, and enjoy delicious offers.">
+<meta name="keywords" content="Pizza, Pizza Paradise, Pizza Pune, Order Pizza Online, Fast Delivery Pizza, Best Pizza in Pune, Fresh Pizza">
+<meta name="author" content="Pizza Paradise">
+<meta name="robots" content="index, follow">
+
+<!-- SOCIAL SHARE -->
+<meta property="og:title" content="Pizza Paradise — Best Pizza in Pune">
+<meta property="og:description" content="Order hot & fresh pizza delivered in minutes. Amazing offers, secure payment, and fast delivery.">
+<meta property="og:image" content="images/pizza-banner.jpg">
+<meta property="og:type" content="website">
+
+<!-- TWITTER CARD -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pizza Paradise — Hot & Fresh Pizza">
+<meta name="twitter:description" content="Freshly baked pizzas delivered instantly. Order now!">
+<meta name="twitter:image" content="images/pizza-banner.jpg">
+
+<!-- SCHEMA (GREAT FOR GOOGLE RANKING) -->
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"Restaurant",
+ "name":"Pizza Paradise",
+ "image":"images/logo.png",
+ "address":{
+   "@type":"PostalAddress",
+   "addressLocality":"Pune",
+   "addressRegion":"Maharashtra",
+   "addressCountry":"India"
+ },
+ "telephone":"+91 9881997669",
+ "servesCuisine":"Pizza",
+ "url":"https://yourwebsite.com"
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel- Pizza Paradise</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
+rel="stylesheet">
+
+<style>
+    body {
+        background: linear-gradient(180deg, #fff7ef, #ffe5d0);
+        font-family: Inter, Arial, sans-serif;
+    }
+    .card {
+        border-radius: 14px;
+        box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+    }
+    .reply-box {
+        display: none;
+        margin-top: 10px;
+    }
+    .popup-success {
+        color: green;
+        font-weight: 700;
+        display: none;
+        margin-bottom: 10px;
+    }
+
+    
+    
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR --> 
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm"> 
+  <div class="container"> 
+    <a class="navbar-brand d-flex align-items-center" href="#"> 
+      <img src="p1.jpeg" alt="logo" class="me-2 rounded-circle" 
+style="width:44px;height:44px;object-fit:cover;"> 
+      <h5>Admin Panel - Pizza Paradise</h5>
+    </a> 
+ 
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+data-bs-target="#navMain"> 
+      <span class="navbar-toggler-icon"></span> 
+    </button> 
+ 
+    <div class="collapse navbar-collapse" id="navMain"> 
+      <ul class="navbar-nav ms-auto align-items-lg-center"> 
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li> 
+        <li class="nav-item"><a class="nav-link active" href="abt.html">Contact us</a></li> 
+        <li class="nav-item"><a class="nav-link active" href="adminreview.html">Check Reviews</a></li> 
+        <li class="nav-item"><a class="nav-link active" href="orders.html">Check Orders</a></li>
+        
+    </div> 
+  </div> 
+</nav> 
+
+<div class="container">
+
+    <!-- Success Message -->
+    <div class="popup-success" id="successMsg">Replied Successfully!</div>
+
+    <div class="card p-4">
+        <h3>Customer Queries</h3>
+
+        <!-- Notify Users -->
+        <button class="btn btn-warning my-3" id="notifyBtn">Notify Users</button>
+
+        <div class="reply-box" id="notifyBox">
+            <textarea id="notifyText" class="form-control mb-2" placeholder="Enter notification message..."></textarea>
+            <button class="btn btn-success" id="notifyNowBtn">Now Notify</button>
+        </div>
+
+        <!-- Table -->
+        <table class="table table-bordered mt-3">
+            <thead>
+                <tr>
+                    <th><input type="checkbox" id="selectAll"></th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Query</th>
+                    <th>Reply</th>
+                    <th>Reply Now</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody id="queryBody"></tbody>
+        </table>
+
+        <button class="btn btn-danger" id="deleteSelected">Delete Selected</button>
+    </div>
+</div>
+
+<script>
+// ---------- STORAGE HELPERS ----------
+function loadQueries(){
+    return JSON.parse(localStorage.getItem("pp_queries") || "[]");
+}
+function saveQueries(arr){
+    localStorage.setItem("pp_queries", JSON.stringify(arr));
+}
+
+function loadAllNotifications(){
+    return JSON.parse(localStorage.getItem("pp_all_notifications") || "[]");
+}
+function saveAllNotifications(list){
+    localStorage.setItem("pp_all_notifications", JSON.stringify(list));
+}
+
+// ---------- PUSH NOTIFICATION ----------
+function pushNotification(msg){
+    let all = loadAllNotifications();
+
+    all.push({
+        id: Date.now().toString(),
+        message: msg,
+        timestamp: new Date().toLocaleString()
+    });
+
+    saveAllNotifications(all);
+}
+
+// ---------- RENDER TABLE ----------
+function renderTable(){
+    const tbody = document.getElementById("queryBody");
+    tbody.innerHTML = "";
+
+    let queries = loadQueries();
+
+    if(queries.length === 0){
+        tbody.innerHTML = "<tr><td colspan='8' class='text-center'>No queries found.</td></tr>";
+        return;
+    }
+
+    queries.forEach(q => {
+        let tr = document.createElement("tr");
+
+        tr.innerHTML = `
+            <td><input type="checkbox" class="rowCheck" data-id="${q.id}"></td>
+            <td>${q.name}</td>
+            <td>${q.email}</td>
+            <td>${q.contact}</td>
+            <td>${q.query}</td>
+            <td>${q.reply ? q.reply : "<span class='text-muted'>No Reply</span>"}</td>
+
+            <td>
+                <button class="btn btn-success btn-sm replyBtn" data-id="${q.id}">Reply</button>
+
+                <div class="reply-box mt-2" id="replyBox-${q.id}">
+                    <textarea class="form-control mb-2 replyText" id="replyText-${q.id}" placeholder="Type reply..."></textarea>
+                    <button class="btn btn-primary btn-sm sendReply" data-id="${q.id}">Send</button>
+                </div>
+            </td>
+
+            <td><button class="btn btn-danger btn-sm deleteBtn" data-id="${q.id}">Delete</button></td>
+        `;
+
+        tbody.appendChild(tr);
+    });
+}
+
+// ---------- SHOW REPLY BOX ----------
+document.addEventListener("click", function(e){
+    if(e.target.classList.contains("replyBtn")){
+        let id = e.target.dataset.id;
+        let box = document.getElementById(`replyBox-${id}`);
+
+        box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+});
+
+// ---------- SEND REPLY ----------
+document.addEventListener("click", function(e){
+    if(e.target.classList.contains("sendReply")){
+        let id = e.target.dataset.id;
+        let replyText = document.getElementById(`replyText-${id}`).value.trim();
+
+        if(replyText === ""){
+            alert("Reply cannot be empty.");
+            return;
+        }
+
+        let queries = loadQueries();
+        let q = queries.find(q => q.id === id);
+
+        if(q){
+            q.reply = replyText;
+            q.isReplied = true;
+
+            // SEND NOTIFICATION
+            pushNotification("You have a new reply from Pizza Paradise!");
+        }
+
+        saveQueries(queries);
+
+        // success message
+        document.getElementById("successMsg").style.display = "block";
+        setTimeout(() => document.getElementById("successMsg").style.display = "none", 3000);
+
+        renderTable();
+    }
+});
+
+// ---------- DELETE SINGLE ----------
+document.addEventListener("click", function(e){
+    if(e.target.classList.contains("deleteBtn")){
+        let id = e.target.dataset.id;
+
+        let queries = loadQueries().filter(q => q.id !== id);
+        saveQueries(queries);
+
+        renderTable();
+    }
+});
+
+// ---------- SELECT ALL ----------
+document.getElementById("selectAll").addEventListener("change", function(){
+    document.querySelectorAll(".rowCheck").forEach(ch => {
+        ch.checked = this.checked;
+    });
+});
+
+// ---------- DELETE SELECTED ----------
+document.getElementById("deleteSelected").addEventListener("click", function(){
+    let ids = [];
+    document.querySelectorAll(".rowCheck:checked").forEach(ch => {
+        ids.push(ch.dataset.id);
+    });
+
+    let queries = loadQueries().filter(q => !ids.includes(q.id));
+    saveQueries(queries);
+
+    renderTable();
+});
+
+// ---------- NOTIFY USERS ----------
+document.getElementById("notifyBtn").addEventListener("click", () => {
+    let box = document.getElementById("notifyBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+});
+
+// ---------- SEND MASS NOTIFICATION ----------
+document.getElementById("notifyNowBtn").addEventListener("click", () => {
+    let msg = document.getElementById("notifyText").value.trim();
+
+    if(msg === ""){
+        alert("Notification cannot be empty.");
+        return;
+    }
+
+
+    pushNotification(msg);
+
+    alert("Notification sent!");
+    document.getElementById("notifyBox").style.display = "none";
+});
+
+// INITIAL LOAD
+renderTable();
+
+let list = JSON.parse(localStorage.getItem("pp_all_notifications") || "[]");
+
+list.push({
+    id: "n" + Date.now(),
+    message: messageInput.value,
+    type: "info",
+    timestamp: new Date().toLocaleString()
+});
+
+// save
+localStorage.setItem("pp_all_notifications", JSON.stringify(list));
+
+</script>
+
+</body>
+</html>

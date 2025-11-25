@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <!-- BASIC SEO -->
+<meta name="description" content="Pizza Paradise — Hot & fresh pizzas delivered fast in Pune. Order online, explore menu, read reviews, and enjoy delicious offers.">
+<meta name="keywords" content="Pizza, Pizza Paradise, Pizza Pune, Order Pizza Online, Fast Delivery Pizza, Best Pizza in Pune, Fresh Pizza">
+<meta name="author" content="Pizza Paradise">
+<meta name="robots" content="index, follow">
+
+<!-- SOCIAL SHARE -->
+<meta property="og:title" content="Pizza Paradise — Best Pizza in Pune">
+<meta property="og:description" content="Order hot & fresh pizza delivered in minutes. Amazing offers, secure payment, and fast delivery.">
+<meta property="og:image" content="images/pizza-banner.jpg">
+<meta property="og:type" content="website">
+
+<!-- TWITTER CARD -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pizza Paradise — Hot & Fresh Pizza">
+<meta name="twitter:description" content="Freshly baked pizzas delivered instantly. Order now!">
+<meta name="twitter:image" content="images/pizza-banner.jpg">
+
+<!-- SCHEMA (GREAT FOR GOOGLE RANKING) -->
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"Restaurant",
+ "name":"Pizza Paradise",
+ "image":"images/logo.png",
+ "address":{
+   "@type":"PostalAddress",
+   "addressLocality":"Pune",
+   "addressRegion":"Maharashtra",
+   "addressCountry":"India"
+ },
+ "telephone":"+91 9881997669",
+ "servesCuisine":"Pizza",
+ "url":"https://yourwebsite.com"
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Review Panel — Pizza Paradise</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        background: linear-gradient(180deg, #fff8ef, #ffe2c7);
+        font-family: Inter, Arial, sans-serif;
+    }
+
+    .review-card {
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        padding: 18px;
+        transition: 0.3s;
+    }
+    .review-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+    }
+    .stars {
+        color: #ff9800;
+        font-size: 1.3rem;
+    }
+    .review-text {
+        font-size: 0.95rem;
+        opacity: 0.8;
+    }
+    .admin-btn {
+        font-weight: 700;
+        border-radius: 10px;
+    }
+    .btn-approve {
+        background: #28a745;
+        color: #fff;
+    }
+    .btn-unapprove {
+        background: gray !important;
+        color: #fff !important;
+    }
+    .btn-delete {
+        background: #d9534f;
+        color: #fff;
+    }
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-light bg-white shadow-sm mb-4">
+    <div class="container">
+        <a class="navbar-brand" style="color:#ff6b00; font-weight:800;">Pizza Paradise Admin</a>
+        <a href="index.html" class="btn btn-dark btn-sm">Home</a>
+         <a href="adminquery.html" class="btn btn-dark btn-sm">Back</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h3 class="mb-4">Manage Customer Reviews</h3>
+
+    <div class="row" id="reviewContainer">
+        <!-- Cards load here -->
+    </div>
+</div>
+
+<script>
+
+// LOADERS
+function loadPending(){ return JSON.parse(localStorage.getItem("pp_reviews_pending") || "[]"); }
+function savePending(arr){ localStorage.setItem("pp_reviews_pending", JSON.stringify(arr)); }
+
+function loadApproved(){ return JSON.parse(localStorage.getItem("pp_reviews_approved") || "[]"); }
+function saveApproved(arr){ localStorage.setItem("pp_reviews_approved", JSON.stringify(arr)); }
+
+// RENDER CARDS
+function renderReviews(){
+    const container = document.getElementById("reviewContainer");
+    container.innerHTML = "";
+
+    const pending = loadPending();
+    const approved = loadApproved();
+    const allData = [...pending, ...approved];  // show both types
+
+    if(allData.length === 0){
+        container.innerHTML = `<p>No reviews available.</p>`;
+        return;
+    }
+
+    allData.forEach(r => {
+        let stars = "★".repeat(r.stars) + "☆".repeat(5 - r.stars);
+
+        const col = document.createElement("div");
+        col.className = "col-md-4 mb-4";
+
+        const isApproved = approved.some(a => a.id === r.id);
+
+        col.innerHTML = `
+            <div class="review-card">
+                <h5>${r.name}</h5>
+                <small class="text-muted">${r.email}</small>
+                <div class="stars mt-2">${stars}</div>
+
+                <p class="review-text mt-2">${r.review}</p>
+
+                <div class="d-flex gap-2 mt-3">
+                    <button class="btn admin-btn w-50 ${isApproved ? 'btn-unapprove' : 'btn-approve'}"
+                        data-id="${r.id}">
+                        ${isApproved ? 'Unapprove' : 'Approve'}
+                    </button>
+
+                    <button class="btn btn-delete admin-btn w-50" data-id="${r.id}">Delete</button>
+                </div>
+            </div>
+        `;
+
+        container.appendChild(col);
+    });
+}
+
+// BUTTON EVENTS
+document.addEventListener("click", function(e){
+
+    // APPROVE / UNAPPROVE toggle
+    if(e.target.classList.contains("btn-approve") || e.target.classList.contains("btn-unapprove")){
+        const id = e.target.dataset.id;
+
+        let pending = loadPending();
+        let approved = loadApproved();
+
+        const isApproved = approved.some(r => r.id === id);
+
+        if(isApproved){
+            // UNAPPROVE → remove from approved & send to pending
+            let item = approved.find(r => r.id === id);
+            pending.push(item);
+            approved = approved.filter(r => r.id !== id);
+        } else {
+            // APPROVE → move pending → approved
+            let item = pending.find(r => r.id === id);
+            approved.push(item);
+            pending = pending.filter(r => r.id !== id);
+        }
+
+        saveApproved(approved);
+        savePending(pending);
+
+        renderReviews();
+    }
+
+    // DELETE
+    if(e.target.classList.contains("btn-delete")){
+        const id = e.target.dataset.id;
+
+        let pending = loadPending();
+        let approved = loadApproved();
+
+        pending = pending.filter(r => r.id !== id);
+        approved = approved.filter(r => r.id !== id);
+
+        savePending(pending);
+        saveApproved(approved);
+
+        renderReviews();
+    }
+});
+
+// RENDER ON PAGE LOAD
+renderReviews();
+
+</script>
+
+</body>
+</html>

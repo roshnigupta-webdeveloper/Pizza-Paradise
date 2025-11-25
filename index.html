@@ -1,0 +1,823 @@
+<!doctype html> 
+<html lang="en"> 
+<head> 
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>— Pizza Paradise</title>
+
+  <!-- BASIC SEO -->
+<meta name="description" content="Pizza Paradise — Hot & fresh pizzas delivered fast in Pune. Order online, explore menu, read reviews, and enjoy delicious offers.">
+<meta name="keywords" content="Pizza, Pizza Paradise, Pizza Pune, Order Pizza Online, Fast Delivery Pizza, Best Pizza in Pune, Fresh Pizza">
+<meta name="author" content="Pizza Paradise">
+<meta name="robots" content="index, follow">
+
+<!-- SOCIAL SHARE -->
+<meta property="og:title" content="Pizza Paradise — Best Pizza in Pune">
+<meta property="og:description" content="Order hot & fresh pizza delivered in minutes. Amazing offers, secure payment, and fast delivery.">
+<meta property="og:image" content="images/pizza-banner.jpg">
+<meta property="og:type" content="website">
+
+<!-- TWITTER CARD -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pizza Paradise — Hot & Fresh Pizza">
+<meta name="twitter:description" content="Freshly baked pizzas delivered instantly. Order now!">
+<meta name="twitter:image" content="images/pizza-banner.jpg">
+
+<!-- SCHEMA (GREAT FOR GOOGLE RANKING) -->
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"Restaurant",
+ "name":"Pizza Paradise",
+ "image":"images/logo.png",
+ "address":{
+   "@type":"PostalAddress",
+   "addressLocality":"Pune",
+   "addressRegion":"Maharashtra",
+   "addressCountry":"India"
+ },
+ "telephone":"+91 9881997669",
+ "servesCuisine":"Pizza",
+ "url":"https://yourwebsite.com"
+}
+</script>
+ 
+  <title>Pizza Paradise — Tasty, Fresh, Fast</title> 
+ 
+  <!-- Bootstrap 5 CDN --> 
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
+rel="stylesheet"> 
+ 
+  <style> 
+    /* === Branding & Visuals === */ 
+    :root{ 
+      --accent:#ff6b00; 
+      --accent-2:#ffb86b; 
+      --dark:#222; 
+      --muted:#6c757d; 
+    } 
+    body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", 
+Arial; color:var(--dark); background: linear-gradient(180deg,#fff 0%, #fffaf0 100%); } 
+    .navbar-brand { font-weight:700; letter-spacing: .6px; color:var(--accent) !important; } 
+    .hero-title { font-weight:800; font-size: clamp(1.6rem, 3.6vw, 2.8rem); } 
+    .hero-sub { color:var(--muted); font-size:1rem; } 
+ 
+    /* Offer ribbon */ 
+    .offer-ribbon{ 
+      background: linear-gradient(90deg, rgba(255,107,0,0.12), rgba(255,184,107,0.08)); 
+      border-left:4px solid var(--accent); 
+      padding: .6rem 1rem; 
+      font-weight:700; 
+      overflow:hidden; 
+      position:relative; 
+    } 
+    .offer-marquee{ 
+      display:flex; 
+      gap:1.2rem; 
+      align-items:center; 
+      animation: slideLeft linear 18s infinite; 
+    } 
+    @keyframes slideLeft{ 
+      0% { transform: translateX(0%); } 
+      100% { transform: translateX(-50%); } 
+    } 
+ 
+    /* Scrolling product grid (desktop) */ 
+    .scrolling-grid { 
+      display:flex; 
+      gap:1rem; 
+      align-items:stretch; 
+      animation: scrollRight 22s linear infinite; 
+      will-change: transform; 
+    } 
+    @keyframes scrollRight{ 
+      0% { transform: translateX(0%); } 
+      100% { transform: translateX(-50%); } 
+    } 
+    /* Card style */ 
+    .food-card { min-width: 260px; border-radius:14px; box-shadow: 0 6px 20px 
+rgba(30,30,30,0.08); overflow:hidden; background:#fff; } 
+    .food-card img { height:160px; object-fit:cover; width:100%; display:block; } 
+    .badge-accent { background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:#fff; 
+border-radius:10px; padding:.25rem .6rem; font-weight:600; font-size:.85rem; } 
+ 
+    /* Responsive tweaks: disable marquee animations on small screens for accessibility */ 
+    @media (max-width: 991px){ 
+      .offer-marquee, .scrolling-grid { animation: none; flex-wrap:wrap; } 
+      .scrolling-grid { justify-content:center; } 
+      .food-card { min-width:100%; } 
+    } 
+ 
+    /* CTA */ 
+    .btn-order { background:var(--accent); border:none; color:white; font-weight:700; box-shadow: 
+0 6px 18px rgba(255,107,0,0.14); } 
+
+    .btn-outline-cta { border:2px solid var(--accent); color:var(--accent); font-weight:700; 
+background:transparent; } 
+ 
+    /* subtle hover */ 
+    .food-card:hover { transform: translateY(-6px); transition:transform .25s ease; }
+
+ .btn-obut { background:#ff6b00; color:#fff; font-weight:700; }
+    /* Floating WhatsApp */ 
+    .wa-float { 
+      position: fixed; 
+      width: 56px; 
+      height: 56px; 
+      bottom: 22px; 
+      right: 20px; 
+      background-color: #25D366; 
+      border-radius: 50%; 
+      padding: 6px; 
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18); 
+      z-index: 99999; 
+      display:flex; 
+      align-items:center; 
+      justify-content:center; 
+      transition: transform .18s ease; 
+    } 
+    .wa-float img { width:36px; height:36px; } 
+ 
+    /* Offer popup */ 
+    .offer-popup { 
+      position: fixed; 
+      top: 20px; 
+      right: 20px; 
+      background:#fff; 
+      padding:15px 18px; 
+      border-radius:12px; 
+      border-left:5px solid var(--accent); 
+      animation: popIn 0.7s ease; 
+      z-index: 99998; 
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08); 
+    } 
+    .offer-popup small { color:var(--muted); display:block; margin-top:6px; font-weight:600; } 
+ 
+    @keyframes popIn { 
+      0%{ transform: translateY(-20px); opacity:0; } 
+      100%{ transform: translateY(0); opacity:1; } 
+    } 
+ 
+    /* Newsletter small */ 
+    .newsletter { 
+      border-radius: 14px; 
+      padding: 14px; 
+      background: linear-gradient(180deg, #fff, #fffdf6); 
+      box-shadow: 0 4px 18px rgba(0,0,0,0.04); 
+    } 
+ 
+    /* Accessibility: reduce motion if user prefers */ 
+    @media (prefers-reduced-motion: reduce) { 
+      .offer-marquee, .scrolling-grid, .offer-popup { animation: none !important; } 
+    } 
+ .nav-item{
+      font-weight: 700;
+      /* border: 0.1px solid black; */
+      
+      margin: 20px;
+      border-radius: 9%;
+      box-shadow: 5px 9px 13px 3px rgb(196, 123, 13);
+      color: black;
+      
+    }
+    .nav-item:hover{
+      background-color: rgb(215, 132, 14);
+     font-weight: 700;
+     text-decoration: underline;
+    }
+    .nav-item dropdown:hover{
+      background-color: plum;
+    }
+    .dropdown-item{
+      color: black;
+      font-weight: 600;
+    }
+    .dropdown-item:hover{
+      font-weight: 600;
+      background-color: rgb(239, 181, 34);
+      color: black;
+      text-decoration: underline;
+    }
+  </style> 
+</head> 
+<body> 
+ 
+<!-- NOTE: Original brief (PDF) uploaded by user is at: /mnt/data/Pizza Website.pdf --> 
+ 
+<!-- NAVBAR --> 
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm"> 
+  <div class="container"> 
+    <a class="navbar-brand d-flex align-items-center" href="#"> 
+      <img src="p1.jpeg" alt="logo" class="me-2 rounded-circle" 
+style="width:80px;height:80px;object-fit:cover;"> 
+      Pizza Paradise 
+    </a> 
+ 
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+data-bs-target="#navMain"> 
+      <span class="navbar-toggler-icon"></span> 
+    </button> 
+ 
+    <div class="collapse navbar-collapse" id="navMain"> 
+      <ul class="navbar-nav ms-auto align-items-lg-center"> 
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li> 
+        <li class="nav-item"><a class="nav-link active" href="abt.html">Contact us</a></li> 
+        <li class="nav-item"><a class="nav-link active" href="#gallery">Gallery</a></li> 
+        <li class="nav-item"><a class="nav-link active" href="review.html">Review</a></li>
+        <li class="nav-item dropdown"> 
+          <a class="nav-link active dropdown-toggle" href="#" role="button" 
+data-bs-toggle="dropdown">Menu</a> 
+          <ul class="dropdown-menu"> 
+            <li><a class="dropdown-item" href="#">Classic Margherita</a></li> 
+            <li><a class="dropdown-item" href="#">Pepperoni Feast</a></li> 
+            <li><a class="dropdown-item" href="#">Veggie Delight</a></li> 
+            <li><a class="dropdown-item" href="#">Chef's Special</a></li> 
+          </ul> 
+        </li> 
+         <li class="nav-item position-relative">
+  <a class="nav-link active" href="notifications.html" id="notifBtn">
+    Notifications 🔔
+  <span id="notifBadgeNav" class="badge bg-danger rounded-pill">0</span>
+
+  </a>
+</li>
+</ul> 
+    </div> 
+  </div> 
+</nav> 
+ 
+<!-- Offer Pop-up (hidden then shown via JS) --> 
+<div id="offerPopup" class="offer-popup" style="display:none;"> 
+  <div style="font-weight:800;">
+ 🔥
+ Special Offer Today!</div> 
+  <small>Get <span style="color:var(--accent);font-weight:800;">20% OFF</span> on orders 
+above ₹499 — limited time only.</small> 
+  <div class="mt-2 d-flex gap-2"> 
+    <button onclick="applyOffer()" class="btn btn-sm btn-order">Grab Offer</button> 
+    <button onclick="closePopup()" class="btn btn-sm btn-outline-cta">Close</button> 
+  </div> 
+</div> 
+ 
+<!-- Notification System --> 
+<script src="notification.js"></script> 
+
+<!-- HERO / CAROUSEL --> 
+<section id="home" class="py-4"> 
+  <div class="container"> 
+    <div id="heroCarousel" class="carousel slide rounded-4 overflow-hidden" 
+data-bs-ride="carousel"> 
+      <div class="carousel-inner"> 
+        <div class="carousel-item active"> 
+          <div class="row g-0 align-items-center"> 
+            <div class="col-lg-6 p-4"> 
+              <h1 class="hero-title">Hand-tossed pizzas — Fresh from our oven</h1> 
+              <p class="hero-sub">Authentic recipes, premium ingredients and a lightning-fast 
+delivery. Try our seasonal offers today.</p> 
+              <div class="mt-3"> 
+                <a href="#products" class="btn btn-order me-2">Order Now</a> 
+                <a href="#about" class="btn btn-outline-cta">Read More</a> 
+              </div> 
+            </div> 
+            <div class="col-lg-6"> 
+              <img 
+src="p1.jpeg" class="d-block w-100" alt="pizza hero"> 
+            </div> 
+          </div> 
+        </div> 
+ 
+        <div class="carousel-item"> 
+          <img 
+src="holder.jpeg" class="d-block w-100" alt="pizza 2"> 
+        </div> 
+ 
+        <div class="carousel-item"> 
+          <img 
+src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?q=80&w=1600&auto=for
+ mat&fit=crop&ixlib=rb-4.0.3&s=5" class="d-block w-100" alt="pizza 3"> 
+        </div> 
+      </div> 
+ 
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" 
+data-bs-slide="prev"> 
+        <span class="carousel-control-prev-icon"></span> 
+      </button> 
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" 
+data-bs-slide="next"> 
+        <span class="carousel-control-next-icon"></span> 
+      </button> 
+    </div> 
+  </div> 
+</section> 
+ 
+<!-- ABOUT / HISTORY IMAGES WITH TEXT --> 
+<section id="about" class="py-5 bg-light"> 
+  <div class="container"> 
+    <div class="text-center mb-4"> 
+      <h2>Our Story</h2> 
+      <p class="text-muted">From a small oven to your table — the history of our signature 
+pizzas.</p> 
+    </div> 
+ 
+    <div class="row g-4"> 
+      <div class="col-lg-6 d-flex gap-3 align-items-center"> 
+        <img 
+src="https://images.unsplash.com/photo-1542281286-9e0a16bb7366?q=80&w=400&auto=form
+ at&fit=crop&ixlib=rb-4.0.3&s=2" alt="" class="rounded-4" 
+style="width:170px;height:120px;object-fit:cover;"> 
+        <div> 
+          <h5>Classic Origins</h5> 
+          <p class="mb-0 text-muted">The Margherita was our first offering—simple ingredients, 
+maximum flavour. We use locally-sourced tomatoes and fresh basil.</p> 
+        </div> 
+      </div> 
+ 
+      <div class="col-lg-6 d-flex gap-3 align-items-center"> 
+        <img 
+src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=400&auto=form
+at&fit=crop&ixlib=rb-4.0.3&s=6" alt="" class="rounded-4" 
+style="width:170px;height:120px;object-fit:cover;"> 
+        <div> 
+          <h5>Handcrafted Dough</h5> 
+          <p class="mb-0 text-muted">Our dough is fermented slowly for better texture and taste — 
+the secret behind our crust's lightness and crunch.</p> 
+        </div> 
+      </div> 
+ 
+      <div class="col-lg-6 d-flex gap-3 align-items-center"> 
+        <img 
+src="p3.jpeg" alt="" class="rounded-4" 
+style="width:170px;height:120px;object-fit:cover;"> 
+        <div> 
+          <h5>Local Flavours</h5> 
+          <p class="mb-0 text-muted">We experiment with local spices and fresh veggies to create 
+unique, crowd-pleasing pizzas.</p> 
+        </div> 
+      </div> 
+ 
+      <div class="col-lg-6 d-flex gap-3 align-items-center"> 
+        <img 
+src="p4.jpeg" alt="" class="rounded-4" 
+style="width:170px;height:120px;object-fit:cover;"> 
+        <div> 
+          <h5>From Oven to Door</h5> 
+          <p class="mb-0 text-muted">Fast, careful delivery keeps your pizza fresh and hot, just the 
+way you like it.</p> 
+        </div> 
+      </div> 
+    </div> 
+  </div> 
+</section> 
+ 
+<!-- OFFERS MARQUEE --> 
+<section class="py-3"> 
+  <div class="container"> 
+    <div class="offer-ribbon mb-3 rounded-3"> 
+      <div class="d-flex justify-content-between align-items-center"> 
+        <div><span class="badge-accent me-2">OFFERS</span> OFFERS ARE ON — HURRY 
+UP!!</div> 
+        <div class="d-none d-md-block text-muted">Limited time — claim before stock runs 
+out</div> 
+      </div> 
+ 
+      <div class="mt-2 overflow-hidden"> 
+        <!-- duplicated content to create continuous scroll effect --> 
+        <div class="offer-marquee"> 
+          <div class="me-4">
+ 🔥
+ Buy 1 Get 1 on Margherita</div> 
+          <div class="me-4">
+ 🎉
+ 20% off on orders above ₹599</div> 
+          <div class="me-4">
+ 🚚
+ Free delivery within 5 km</div> 
+          <div class="me-4">
+ 🌶
+ Extra spicy option available</div> 
+ 
+          <!-- duplicated --> 
+          <div class="me-4">
+ 🔥
+ Buy 1 Get 1 on Margherita</div> 
+          <div class="me-4">
+ 🎉
+ 20% off on orders above ₹599</div> 
+        </div> 
+      </div> 
+    </div> 
+ 
+    <!-- Product Grid (scrolling on wide screens) --> 
+    <div id="products" class="mb-4"> 
+      <h3 class="mb-3">Top Picks</h3> 
+ 
+      <div class="overflow-hidden"> 
+        <div class="scrolling-grid py-2"> 
+          <!-- Repeat 8 product cards --> 
+          <!-- Card 1 --> 
+          <div class="food-card p-3"> 
+            <img 
+src="p5.jpeg" alt="Pizza 1"> 
+            <div class="p-3"> 
+              <h5 class="mb-1">Classic Margherita</h5> 
+              <p class="mb-2 text-muted small">Tomato, mozzarella, basil.</p> 
+              <div class="d-flex gap-2"> 
+                <a href="placeorder.html" class="btn btn-sm w-50 btn-obut ">Order Now</a> 
+                <button class="btn btn-sm btn-outline-cta w-50" data-bs-toggle="modal" 
+data-bs-target="#modal1">Read More</button> 
+              </div> 
+            </div> 
+          </div> 
+ 
+          <!-- Card 2 --> 
+          <div class="food-card p-3"> 
+            <img 
+src="p2.jpeg" alt="Pizza 2"> 
+            <div class="p-3"> 
+              <h5 class="mb-1">Pepperoni Feast</h5> 
+              <p class="mb-2 text-muted small">Loaded pepperoni and cheese.</p> 
+              <div class="d-flex gap-2"> 
+               <a href="placeorder.html" class="btn btn-sm w-50 btn-obut ">Order Now</a>  
+                <button class="btn btn-sm btn-outline-cta w-50" data-bs-toggle="modal" 
+data-bs-target="#modal2">Read More</button> 
+              </div> 
+            </div> 
+          </div> 
+ 
+          <!-- Card 3 --> 
+          <div class="food-card p-3"> 
+            <img 
+src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?q=80&w=1000&auto=for
+ mat&fit=crop&ixlib=rb-4.0.3&s=5" alt="Pizza 3"> 
+            <div class="p-3"> 
+              <h5 class="mb-1">Veggie Delight</h5> 
+              <p class="mb-2 text-muted small">Bell peppers, olives, mushroom.</p> 
+              <div class="d-flex gap-2"> 
+               <a href="placeorder.html" class="btn btn-sm w-50 btn-obut ">Order Now</a>  
+                <button class="btn btn-sm btn-outline-cta w-50" data-bs-toggle="modal" 
+data-bs-target="#modal3">Read More</button> 
+              </div> 
+            </div> 
+          </div> 
+ 
+          <!-- Card 4 --> 
+          <div class="food-card p-3"> 
+            <img 
+src="p6.jpeg" alt="Pizza 4"> 
+            <div class="p-3"> 
+              <h5 class="mb-1">BBQ Chicken</h5> 
+              <p class="mb-2 text-muted small">Smokey BBQ sauce and chicken.</p> 
+              <div class="d-flex gap-2"> 
+               <a href="placeorder.html" class="btn btn-sm w-50 btn-obut ">Order Now</a> 
+                <button class="btn btn-sm btn-outline-cta w-50" data-bs-toggle="modal" 
+data-bs-target="#modal4">Read More</button> 
+              </div> 
+            </div> 
+          </div> 
+ 
+          <!-- Card 5 --> 
+          <div class="food-card p-3"> 
+            <img 
+src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000&auto=for
+ mat&fit=crop&ixlib=rb-4.0.3&s=6" alt="Pizza 5"> 
+            <div class="p-3"> 
+              <h5 class="mb-1">Four Cheese</h5> 
+              <p class="mb-2 text-muted small">Mozzarella, cheddar, parmesan, gorgonzola.</p> 
+              <div class="d-flex gap-2"> 
+                <a href="placeorder.html" class="btn btn-sm w-50 btn-obut ">Order Now</a>  
+                <button class="btn btn-sm btn-outline-cta w-50" data-bs-toggle="modal" 
+data-bs-target="#modal5">Read More</button> 
+              </div> 
+            </div> 
+          </div> 
+ 
+          <!-- Card 6 --> 
+          <div class="food-card p-3"> 
+            <img 
+src="p7.jpeg" alt="Pizza 6"> 
+            <div class="p-3"> 
+              <h5 class="mb-1">Spicy Inferno</h5> 
+              <p class="mb-2 text-muted small">Extra spice for the heat lovers.</p> 
+              <div class="d-flex gap-2"> 
+                <a href="placeorder.html" class="btn btn-sm w-50 btn-obut ">Order Now</a> 
+                <button class="btn btn-sm btn-outline-cta w-50" data-bs-toggle="modal" 
+data-bs-target="#modal6">Read More</button> 
+              </div> 
+            </div> 
+          </div> 
+ 
+          <!-- Card 7 --> 
+          <div class="food-card p-3"> 
+            <img 
+src="https://images.unsplash.com/photo-1608581836049-7b5e7e6b1a10?q=80&w=1000&auto=
+ format&fit=crop&ixlib=rb-4.0.3&s=8" alt="Pizza 7"> 
+            <div class="p-3"> 
+              <h5 class="mb-1">Mexican Fiesta</h5> 
+              <p class="mb-2 text-muted small">Corn, jalapeños, beans, cheese.</p> 
+              <div class="d-flex gap-2"> 
+              <a href="placeorder.html" class="btn btn-sm w-50 btn-obut ">Order Now</a> 
+                <button class="btn btn-sm btn-outline-cta w-50" data-bs-toggle="modal" 
+data-bs-target="#modal7">Read More</button> 
+              </div> 
+            </div> 
+          </div> 
+ 
+          <!-- Card 8 --> 
+          <div class="food-card p-3"> 
+            <img 
+src="https://images.unsplash.com/photo-1604917877930-9f0f2e6bdf4a?q=80&w=1000&auto=fo
+ rmat&fit=crop&ixlib=rb-4.0.3&s=4" alt="Pizza 8"> 
+            <div class="p-3"> 
+              <h5 class="mb-1">Chef's Special</h5> 
+              <p class="mb-2 text-muted small">A limited-edition creation every month.</p> 
+              <div class="d-flex gap-2"> 
+               <a href="placeorder.html" class="btn btn-sm w-50 btn-obut ">Order Now</a>  
+                <button class="btn btn-sm btn-outline-cta w-50" data-bs-toggle="modal" 
+data-bs-target="#modal8">Read More</button> 
+              </div> 
+            </div> 
+          </div> 
+ 
+        </div> 
+      </div> 
+    </div> 
+ 
+  </div> 
+</section> 
+ 
+<!-- Modals for Read More (1..8) --> 
+<div class="modal fade" id="modal1" tabindex="-1"> 
+  <div class="modal-dialog modal-dialog-centered"> 
+    <div class="modal-content"> 
+      <div class="modal-header"> 
+        <h5 class="modal-title">Classic Margherita</h5> 
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button> 
+      </div> 
+      <div class="modal-body"> 
+        <p>Fresh tomato sauce, melted mozzarella and basil. Baked in our signature stone oven. 
+Perfect for classic lovers.</p> 
+        <ul> 
+          <li>Available sizes: Medium / Large</li> 
+          <li>Customize: Add extra cheese, olives, mushrooms</li> 
+        </ul> 
+      </div> 
+      <div class="modal-footer"> 
+        <a href="#" class="btn btn-order order-btn" data-name="Classic Margherita">Order via 
+WhatsApp</a> 
+        <button class="btn btn-outline-cta" data-bs-dismiss="modal">Close</button> 
+      </div> 
+    </div> 
+  </div> 
+</div> 
+ 
+<!-- modal2 .. modal8 (simplified for brevity) --> 
+<div class="modal fade" id="modal2" tabindex="-1"><div class="modal-dialog 
+modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 
+class="modal-title">Pepperoni Feast</h5><button class="btn-close" 
+data-bs-dismiss="modal"></button></div><div class="modal-body"><p>Loaded pepperoni 
+slices and extra cheese — a customer favourite.</p></div><div class="modal-footer"><a 
+href="#" class="btn btn-order order-btn" data-name="Pepperoni Feast">Order</a><button 
+class="btn btn-outline-cta" data-bs-dismiss="modal">Close</button></div></div></div></div> 
+ 
+<div class="modal fade" id="modal3" tabindex="-1"><div class="modal-dialog 
+modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 
+class="modal-title">Veggie Delight</h5><button class="btn-close" 
+data-bs-dismiss="modal"></button></div><div class="modal-body"><p>Fresh seasonal 
+vegetables, herbs and a drizzle of olive oil.</p></div><div class="modal-footer"><a href="#" 
+class="btn btn-order order-btn" data-name="Veggie Delight">Order</a><button class="btn 
+btn-outline-cta" data-bs-dismiss="modal">Close</button></div></div></div></div> 
+ 
+<div class="modal fade" id="modal4" tabindex="-1"><div class="modal-dialog 
+modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 
+class="modal-title">BBQ Chicken</h5><button class="btn-close" 
+data-bs-dismiss="modal"></button></div><div class="modal-body"><p>Tender chicken with a 
+smokey BBQ sauce, perfectly balanced with sweet and tangy flavours.</p></div><div 
+class="modal-footer"><a href="#" class="btn btn-order order-btn" data-name="BBQ 
+Chicken">Order</a><button class="btn btn-outline-cta" 
+data-bs-dismiss="modal">Close</button></div></div></div></div> 
+<div class="modal fade" id="modal5" tabindex="-1"><div class="modal-dialog 
+modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 
+class="modal-title">Four Cheese</h5><button class="btn-close" 
+data-bs-dismiss="modal"></button></div><div class="modal-body"><p>A rich, indulgent cheese 
+experience for real cheese lovers.</p></div><div class="modal-footer"><a href="#" class="btn 
+btn-order order-btn" data-name="Four Cheese">Order</a><button class="btn btn-outline-cta" 
+data-bs-dismiss="modal">Close</button></div></div></div></div> 
+<div class="modal fade" id="modal6" tabindex="-1"><div class="modal-dialog 
+modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 
+class="modal-title">Spicy Inferno</h5><button class="btn-close" 
+data-bs-dismiss="modal"></button></div><div class="modal-body"><p>For those who love heat 
+— extra chili, jalapeños and hot sauce on top.</p></div><div class="modal-footer"><a href="#" 
+class="btn btn-order order-btn" data-name="Spicy Inferno">Order</a><button class="btn 
+btn-outline-cta" data-bs-dismiss="modal">Close</button></div></div></div></div> 
+<div class="modal fade" id="modal7" tabindex="-1"><div class="modal-dialog 
+modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 
+class="modal-title">Mexican Fiesta</h5><button class="btn-close" 
+data-bs-dismiss="modal"></button></div><div class="modal-body"><p>Vibrant toppings 
+inspired by Mexican street flavours.</p></div><div class="modal-footer"><a href="#" class="btn 
+btn-order order-btn" data-name="Mexican Fiesta">Order</a><button class="btn btn-outline-cta" 
+data-bs-dismiss="modal">Close</button></div></div></div></div> 
+<div class="modal fade" id="modal8" tabindex="-1"><div class="modal-dialog 
+modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 
+class="modal-title">Chef's Special</h5><button class="btn-close" 
+data-bs-dismiss="modal"></button></div><div class="modal-body"><p>A rotating creation from 
+our chef — limited availability each month.</p></div><div class="modal-footer"><a href="#" 
+class="btn btn-order order-btn" data-name="Chef's Special">Order</a><button class="btn 
+btn-outline-cta" data-bs-dismiss="modal">Close</button></div></div></div></div> 
+
+  
+<div class="container mt-3">
+    <h3 class="mb-3">Customer Reviews</h3>
+    <div id="approvedReviews"></div>
+</div>
+
+ 
+<!-- Floating WhatsApp Button --> 
+<a href="https://wa.me/919881997669" target="_blank" class="wa-float" aria-label="Chat on 
+WhatsApp"> 
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"> 
+</a> 
+ 
+<!-- Bootstrap JS CDN --> 
+<script 
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> 
+ 
+<script> 
+  // === Configuration === 
+  const WA_NUMBER = '919881997669'; // YOUR WHATSAPP IN INTERNATIONAL (no +) 
+  // If you want a placeholder alert to show for local testing, set testMode = true 
+  const testMode = false; 
+ 
+  // Open WhatsApp with message 
+  function openWhatsApp(productName){ 
+    const message = encodeURIComponent(`Hi! I want to order: ${productName}. Please share 
+price & delivery time.`); 
+    const url = `https://wa.me/${WA_NUMBER}?text=${message}`; 
+    if(testMode) { alert('Would open: ' + url); } else { window.open(url, '_blank'); } 
+  } 
+ 
+  // Attach to all order buttons 
+  document.addEventListener('DOMContentLoaded', function(){ 
+    document.querySelectorAll('.order-btn').forEach(btn => { 
+      btn.addEventListener('click', function(e){ 
+        e.preventDefault(); 
+        const productName = this.dataset.name || this.textContent || 'Pizza'; 
+        openWhatsApp(productName); 
+      }); 
+    }); 
+ 
+    // Smooth anchor scrolling 
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{ 
+      a.addEventListener('click', function(e){ 
+        const target = document.querySelector(this.getAttribute('href')); 
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); } 
+      }); 
+    }); 
+ 
+    // Show offer popup after short delay 
+    setTimeout(() => { 
+      const popup = document.getElementById('offerPopup'); 
+      if(popup) popup.style.display = 'block'; 
+    },60000); 
+  }); 
+ 
+  // Popup handlers 
+  function closePopup(){ document.getElementById("offerPopup").style.display="none"; } 
+  function applyOffer(){ 
+    // Example behaviour: open WhatsApp with offer message 
+    const msg = encodeURIComponent('Hi! I saw the 20% OFF offer and want to place an order. Please share details.'); 
+    const url = `https://wa.me/${WA_NUMBER}?text=${msg}`; 
+    if(testMode) { alert('Would open: ' + url); } else { window.open(url, '_blank'); } 
+  } 
+ 
+  // Inquiry form -> WhatsApp 
+  document.addEventListener('submit', function(e){ 
+    if(e.target && e.target.id === 'inquiryForm'){ 
+      e.preventDefault(); 
+      const name = document.getElementById("inqName").value.trim(); 
+      const msg = document.getElementById("inqMessage").value.trim(); 
+      if(!name || !msg){ alert('Please fill name and message.'); return; } 
+      const text = encodeURIComponent(`Hello, my name is ${name}. I have a query: ${msg}`); 
+      const url = `https://wa.me/${WA_NUMBER}?text=${text}`; 
+      if(testMode) { alert('Would open: ' + url); } else { window.open(url, '_blank'); } 
+      e.target.reset(); 
+    } 
+ 
+    // Newsletter form (simple client-side capture example) 
+    if(e.target && e.target.id === 'newsletterForm'){ 
+      e.preventDefault(); 
+      const email = document.getElementById('newsletterEmail').value.trim(); 
+      if(!email){ alert('Please enter your email.'); return; } 
+      // For now just show message — integrate with Mailchimp or send to backend to store 
+      const msgEl = document.getElementById('newsletterMsg'); 
+      msgEl.style.display = 'block'; 
+      msgEl.textContent = 'Thanks! We will send deals to ' + email; 
+      e.target.reset(); 
+      setTimeout(()=>{ msgEl.style.display='none'; }, 6000); 
+    } 
+  }); 
+ 
+  // Accessibility: allow keyboard to focus WA button better 
+  document.querySelectorAll('.wa-float').forEach(el => { 
+    el.addEventListener('mouseover', ()=> el.style.transform = 'scale(1.06)'); 
+    el.addEventListener('mouseout', ()=> el.style.transform = 'scale(1)'); 
+  }); 
+ 
+
+function loadApproved(){
+    return JSON.parse(localStorage.getItem("pp_reviews_approved") || "[]");
+}
+
+function showApprovedReviews(){
+    const container = document.getElementById("approvedReviews");
+    const reviews = loadApproved();
+
+    if(reviews.length === 0){
+        container.innerHTML = "<p>No approved reviews yet.</p>";
+        return;
+    }
+
+    let html = "";
+
+    reviews.forEach(r => {
+        let stars = "★".repeat(r.stars) + "☆".repeat(5 - r.stars);
+
+        html += `
+            <div class="p-3 mb-3 border rounded" style="background:#fff8ef">
+                <strong>${r.name}</strong> <br>
+                <small>${r.email}</small>
+                <div style="color:#ff9800; font-size:1.2rem;">${stars}</div>
+                <p>${r.review}</p>
+            </div>
+        `;
+    });
+
+    container.innerHTML = html;
+}
+
+showApprovedReviews();
+
+// notification button popup
+const notifBtn = document.getElementById("notifBtn");
+const notifPopup = document.getElementById("notifPopup");
+const notifBadge = document.getElementById("notifBadge");
+const closeNotif = document.getElementById("closeNotif");
+
+notifBtn.addEventListener("click", function(e){
+    notifBadge.style.display = "none"; // mark seen
+    window.location.href = "notifications.html"; // force redirect
+});
+
+
+closeNotif.addEventListener("click", function(){
+    notifPopup.style.display = "none";
+});
+
+
+
+
+
+// === FINAL FIX: Load notifications and update pizza.html badge ===
+function loadNotifCountForPizza() {
+    let list = JSON.parse(localStorage.getItem("pp_all_notifications") || "[]");
+
+    // Update navbar badge
+    const badge = document.getElementById("notifBadgeNav");
+    if (badge) {
+        badge.textContent = list.length;
+    }
+}
+
+// Run on page load
+loadNotifCountForPizza();
+
+// Listen when notifications are added from adminquery.html
+window.addEventListener("storage", loadNotifCountForPizza);
+
+
+
+// === NOTIFICATION BUTTON CLICK ===
+document.getElementById("notifBtn").addEventListener("click", function () {
+    document.getElementById("notifBadgeNav").style.display = "none";
+    window.location.href = "notifications.html";
+});
+
+
+
+// === NOTIFICATION BUTTON CLICK ===
+document.getElementById("notifBtn").addEventListener("click", function () {
+    document.getElementById("notifBadgeNav").style.display = "none";
+    window.location.href = "notifications.html";
+});
+
+</script>
+
+
+
+
+
+
+
+</script> 
+ 
+</body> 
+</html>
